@@ -1,0 +1,37 @@
+{
+  "name": "hearth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@lucide/svelte": "^1.91.0",
+    "jsqr": "^1.4.0",
+    "mdsvex": "^1.2.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.6",
+    "cookie": "^2.0.2",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

@@ -1,0 +1,130 @@
+---
+title: How Hearth Works
+subtitle: Local-first family planning with QR WebRTC and verifiable consensus
+---
+
+<script>
+	import TemplateLauncher from '#lib/components/TemplateLauncher.svelte';
+</script>
+
+# Welcome to Hearth
+
+Hearth is a **100% local-first, serverless** space for planning life together — ideas, weekend trips, household projects, date nights, and shared calendars — with **zero accounts, zero cloud servers, and zero tracking**.
+
+## 1. Pure Peer-to-Peer over QR WebRTC
+
+When you want to sync with your partner:
+
+1. Tap **Pair** in the top bar.
+2. One person opens **Show My QR** to create a compressed WebRTC Offer QR code.
+3. The other person taps **Scan Partner's QR**, scans the code, and immediately displays an **Answer QR**.
+4. The first person scans the **Answer QR** — and both devices open a direct encrypted **WebRTC DataChannel** with no signaling server in between.
+
+Even if you're on the same home Wi-Fi with no internet connection at all, you can toggle **Offline LAN Only** and pair directly over your local network.
+
+## 2. How Feed Consensus Works
+
+You can both add ideas, check off packing lists, or schedule calendar events while completely offline. Behind the scenes, Hearth stores every change as an **ECDSA-signed operation** inside a **Merkle-DAG** ordered by a **Hybrid Logical Clock (HLC)**:
+
+- **Causal Merkle-DAG**: Every edit references the cryptographic hashes of prior edits.
+- **Deterministic Convergence**: Both devices replay the exact same verified operation graph using per-field conflict resolution (so toggling two different checklist items offline never overwrites each other!).
+- **Signed Checkpoint Consensus**: Once your devices exchange missing operations and independently compute the **exact same SHA-256 State Root**, both devices sign and exchange a `ConsensusVote` for the next Epoch. Once both signatures match, the feed enters **In Consensus** state.
+
+## 3. Writing Rich Notes with mdsvex 1.x
+
+Every idea, plan, event, or note in Hearth is rendered with **mdsvex 1.x**. Alongside standard Markdown headings, lists, links, and code blocks, you can use built-in family directives:
+
+```markdown
+:::tip[Good to know]
+Book before Thursday for the early-bird cabin rate.
+:::
+
+:::budget[Estimated Cost]
+- Groceries: **$95**
+- Museum tickets: **$40**
+:::
+
+:::packing[Don't Forget]
+Sunscreen, picnic blanket, portable charger
+:::
+```
+
+## 4. Quick Family Templates
+
+Drop any starter template straight into your local feed (and it will sync automatically next time you pair!):
+
+<TemplateLauncher
+	title="Weekend Getaway Plan"
+	kind="plan"
+	color="terracotta"
+	offsetDays={6}
+	summary="Itinerary, budget callout, and shared packing checklist for a 2-night escape."
+	tags={['travel', 'weekend']}
+	checklist={[
+		'Reserve accommodation',
+		'Pack weather layers & chargers',
+		'Arrange pet or plant care',
+		'Save offline maps & playlist'
+	]}
+	body={`### Itinerary
+- **Friday**: Leave right after work, grab casual dinner on the way
+- **Saturday**: Slow coffee, morning hike or market, cozy dinner
+- **Sunday**: Late checkout and scenic drive back
+
+:::budget[Rough Budget]
+- Stay: **$280**
+- Food & coffee: **$140**
+:::
+
+:::packing[Essentials]
+Rain jackets, sneakers, book, reusable water bottles
+:::`}
+/>
+
+<TemplateLauncher
+	title="Weekly Dinners & Grocery List"
+	kind="note"
+	color="ochre"
+	summary="Keep Monday–Friday meals and shared grocery items in sync before the market run."
+	tags={['meals', 'weekly']}
+	checklist={[
+		'Olive oil & garlic',
+		'Fresh herbs (basil, cilantro)',
+		'Sourdough loaf',
+		'Seasonal veggies & fruit'
+	]}
+	body={`### Meal Lineup
+- **Mon**: Lemon herb sheet-pan salmon + roasted broccoli
+- **Tue**: Black bean & sweet potato tacos
+- **Wed**: Mushroom risotto + green salad
+- **Thu**: Leftover night / homemade pizza
+- **Fri**: Date night or takeout
+
+:::tip[Prep Note]
+Soak beans Tuesday morning and defrost anything needed the night before.
+:::`}
+/>
+
+<TemplateLauncher
+	title="Home Improvement Idea"
+	kind="idea"
+	color="sage"
+	status="considering"
+	summary="Capture inspiration, measurements, and rough cost before committing."
+	tags={['home', 'project']}
+	checklist={[
+		'Take measurements & photos',
+		'Compare materials & finishes',
+		'Pick a free Saturday to start'
+	]}
+	body={`### The Vision
+Write down why this change will make daily life calmer or more joyful.
+
+:::budget[Target Spend]
+Keep materials under **$250** if we DIY the install.
+:::
+
+:::note[Open Questions]
+Do we need any specialty tools, or can we borrow from a neighbor?
+:::`}
+/>
