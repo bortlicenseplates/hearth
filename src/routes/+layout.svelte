@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import { hearth } from '#lib/stores/hearth.svelte';
+	import { pwa } from '#lib/stores/pwa.svelte';
 	import { onMount } from 'svelte';
 	import {
 		Flame,
@@ -12,7 +13,8 @@
 		ShieldCheck,
 		WifiOff,
 		User,
-		Check
+		Check,
+		Download
 	} from '@lucide/svelte';
 
 	let { children } = $props();
@@ -24,6 +26,7 @@
 	const PROFILE_COLORS = ['#c45d3a', '#3f7352', '#b87d28', '#7d4e6d', '#4b6584'];
 
 	onMount(() => {
+		pwa.init();
 		void hearth.init();
 	});
 
@@ -72,6 +75,18 @@
 			</nav>
 
 			<div class="topbar-right">
+				{#if pwa.canInstall && !pwa.isStandalone}
+					<button
+						type="button"
+						class="install-pill"
+						onclick={() => pwa.promptInstall()}
+						title="Install Hearth as an offline app"
+					>
+						<Download size={14} />
+						<span class="pill-text">Install</span>
+					</button>
+				{/if}
+
 				<a
 					href="/pair"
 					class="status-pill"
@@ -236,6 +251,22 @@
 		display: flex;
 		align-items: center;
 		gap: 0.55rem;
+	}
+	.install-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.36rem 0.7rem;
+		border-radius: 999px;
+		font-size: 0.76rem;
+		font-weight: 650;
+		background: var(--accent);
+		border: 1px solid var(--accent);
+		color: #fff;
+		cursor: pointer;
+	}
+	.install-pill:hover {
+		background: var(--accent-dark);
 	}
 	.status-pill {
 		display: inline-flex;

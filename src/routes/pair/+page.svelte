@@ -4,6 +4,7 @@
 	import { buildShareablePairingUrl, extractSignalCode } from '#lib/p2p/signal';
 	import type { PendingAnswer, PendingOffer } from '#lib/p2p/webrtc';
 	import { hearth } from '#lib/stores/hearth.svelte';
+	import { pwa } from '#lib/stores/pwa.svelte';
 	import { onMount } from 'svelte';
 	import {
 		QrCode,
@@ -15,7 +16,9 @@
 		AlertCircle,
 		Wifi,
 		GitBranch,
-		Radio
+		Radio,
+		HardDriveDownload,
+		Download
 	} from '@lucide/svelte';
 
 	type Mode = 'host' | 'join';
@@ -360,6 +363,36 @@
 						{/each}
 					</div>
 				</div>
+			{/if}
+		</div>
+
+		<div class="panel">
+			<div class="panel-head">
+				<h3><HardDriveDownload size={16} /> Offline App (PWA)</h3>
+				<span class="badge" class:ok={pwa.offlineReady}>
+					{pwa.offlineReady ? 'Offline Ready' : 'Caching…'}
+				</span>
+			</div>
+			<p class="empty-note">
+				{#if pwa.offlineReady}
+					All app files{pwa.cachedCount > 0 ? ` (${pwa.cachedCount} cached)` : ''} are saved locally
+					on this device. You can keep using Hearth and pairing over local Wi-Fi even if the host
+					goes completely offline.
+				{:else}
+					Downloading the full app bundle into your browser’s offline cache…
+				{/if}
+			</p>
+			{#if pwa.canInstall && !pwa.isStandalone}
+				<button type="button" class="install-card-btn" onclick={() => pwa.promptInstall()}>
+					<Download size={15} /> Install Hearth to Home Screen
+				</button>
+			{:else if pwa.isIos && !pwa.isStandalone}
+				<p class="ios-hint">
+					On iPhone/iPad: tap <strong>Share</strong> → <strong>Add to Home Screen</strong> to keep
+					Hearth as a standalone offline app.
+				</p>
+			{:else if pwa.isStandalone}
+				<p class="ios-hint">Running as an installed standalone PWA.</p>
 			{/if}
 		</div>
 
@@ -742,6 +775,31 @@
 		border-radius: 999px;
 		font-size: 0.75rem;
 		font-weight: 600;
+	}
+	.install-card-btn {
+		margin-top: 0.7rem;
+		width: 100%;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.4rem;
+		padding: 0.55rem 0.9rem;
+		border-radius: 10px;
+		border: none;
+		background: var(--accent);
+		color: #fff;
+		font-size: 0.84rem;
+		font-weight: 650;
+		cursor: pointer;
+	}
+	.ios-hint {
+		margin: 0.65rem 0 0;
+		font-size: 0.8rem;
+		color: var(--muted);
+		line-height: 1.45;
+		padding: 0.55rem 0.7rem;
+		border-radius: 9px;
+		background: var(--surface-alt);
 	}
 	.log-list {
 		list-style: none;
