@@ -44,20 +44,20 @@
 		font-size: 0.92rem;
 	}
 	.md-callout-note {
-		--callout-border: #6b7f99;
-		--callout-bg: rgba(107, 127, 153, 0.09);
+		--callout-border: var(--callout-note-border);
+		--callout-bg: var(--callout-note-bg);
 	}
 	.md-callout-tip {
-		--callout-border: #3f7352;
-		--callout-bg: rgba(63, 115, 82, 0.09);
+		--callout-border: var(--callout-tip-border);
+		--callout-bg: var(--callout-tip-bg);
 	}
 	.md-callout-budget {
-		--callout-border: #b87d28;
-		--callout-bg: rgba(184, 125, 40, 0.1);
+		--callout-border: var(--callout-budget-border);
+		--callout-bg: var(--callout-budget-bg);
 	}
 	.md-callout-packing {
-		--callout-border: #c45d3a;
-		--callout-bg: rgba(196, 93, 58, 0.09);
+		--callout-border: var(--callout-packing-border);
+		--callout-bg: var(--callout-packing-bg);
 	}
 	.md-callout-title {
 		font-weight: 650;

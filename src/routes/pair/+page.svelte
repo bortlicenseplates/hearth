@@ -203,7 +203,7 @@
 				</div>
 			{:else if hostStep === 'done'}
 				<div class="step-box">
-					<CheckCircle2 size={32} color="#3f7352" />
+					<CheckCircle2 size={32} color="var(--sage)" />
 					<h3>Pairing Handshake Complete</h3>
 					<p>Watch the Active Peers panel on the right for live WebRTC sync & consensus status.</p>
 					<button type="button" class="ghost-btn" onclick={resetFlow}>Pair Another Device</button>
@@ -487,12 +487,12 @@
 		margin-bottom: 0.85rem;
 	}
 	.alert-error {
-		background: rgba(181, 58, 46, 0.11);
+		background: var(--tint-danger-bg);
 		color: var(--danger);
 	}
 	.alert-ok {
-		background: rgba(63, 115, 82, 0.12);
-		color: #2b5a3d;
+		background: var(--tint-ok-bg);
+		color: var(--tint-ok-fg);
 	}
 	.step-box {
 		display: flex;
@@ -575,6 +575,7 @@
 		border-radius: 8px;
 		border: 1px solid var(--border-strong);
 		background: var(--surface-alt);
+		color: var(--ink);
 		font-size: 0.76rem;
 		font-weight: 600;
 		cursor: pointer;
@@ -641,12 +642,12 @@
 		font-weight: 700;
 		padding: 0.18rem 0.55rem;
 		border-radius: 999px;
-		background: rgba(184, 125, 40, 0.14);
-		color: #8c5c16;
+		background: var(--tint-warn-bg);
+		color: var(--tint-warn-fg);
 	}
 	.badge.ok {
-		background: rgba(63, 115, 82, 0.14);
-		color: #2b5a3d;
+		background: var(--tint-ok-bg);
+		color: var(--tint-ok-fg);
 	}
 	.kv-grid {
 		display: grid;
@@ -702,8 +703,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.25rem;
-		background: rgba(63, 115, 82, 0.12);
-		color: #2b5a3d;
+		background: var(--tint-ok-bg);
+		color: var(--tint-ok-fg);
 		padding: 0.2rem 0.55rem;
 		border-radius: 999px;
 		font-size: 0.75rem;
@@ -765,11 +766,11 @@
 		font-weight: 650;
 		padding: 0.12rem 0.45rem;
 		border-radius: 999px;
-		background: rgba(184, 125, 40, 0.14);
-		color: #8c5c16;
+		background: var(--tint-warn-bg);
+		color: var(--tint-warn-fg);
 	}
 	.op-state.agreed {
-		background: rgba(63, 115, 82, 0.14);
-		color: #2b5a3d;
+		background: var(--tint-ok-bg);
+		color: var(--tint-ok-fg);
 	}
 </style>

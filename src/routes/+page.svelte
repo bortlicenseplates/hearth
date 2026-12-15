@@ -196,7 +196,7 @@
 	.filter-pill.active {
 		background: var(--ink);
 		border-color: var(--ink);
-		color: #fff;
+		color: var(--ink-inverse);
 	}
 	.filter-pill .count {
 		font-size: 0.73rem;
@@ -241,7 +241,7 @@
 		width: 46px;
 		height: 46px;
 		border-radius: 14px;
-		background: rgba(196, 93, 58, 0.12);
+		background: var(--tint-plan-bg);
 		color: var(--accent);
 		display: grid;
 		place-items: center;

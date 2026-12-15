@@ -153,7 +153,7 @@
 		position: sticky;
 		top: 0;
 		z-index: 40;
-		background: rgba(246, 241, 233, 0.9);
+		background: var(--topbar-bg);
 		backdrop-filter: blur(10px);
 		border-bottom: 1px solid var(--border);
 	}
@@ -250,14 +250,14 @@
 		color: var(--muted);
 	}
 	.status-pill.connected {
-		background: rgba(196, 93, 58, 0.12);
-		border-color: rgba(196, 93, 58, 0.3);
-		color: var(--accent-dark);
+		background: var(--tint-plan-bg);
+		border-color: var(--accent);
+		color: var(--tint-plan-fg);
 	}
 	.status-pill.consensus {
-		background: rgba(63, 115, 82, 0.14);
-		border-color: rgba(63, 115, 82, 0.35);
-		color: #2b5a3d;
+		background: var(--tint-ok-bg);
+		border-color: var(--tint-ok-border);
+		color: var(--tint-ok-fg);
 	}
 	.profile-wrap {
 		position: relative;
@@ -312,6 +312,8 @@
 		padding: 0.48rem 0.65rem;
 		border-radius: 8px;
 		border: 1px solid var(--border-strong);
+		background: var(--input-bg);
+		color: var(--ink);
 		font-size: 0.88rem;
 	}
 	.color-dots {
@@ -343,7 +345,7 @@
 		border-radius: 8px;
 		border: none;
 		background: var(--ink);
-		color: #fff;
+		color: var(--ink-inverse);
 		font-size: 0.82rem;
 		font-weight: 600;
 		cursor: pointer;

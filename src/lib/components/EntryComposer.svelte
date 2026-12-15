@@ -384,7 +384,7 @@
 	.modal-backdrop {
 		position: fixed;
 		inset: 0;
-		background: rgba(24, 19, 15, 0.48);
+		background: var(--backdrop-bg);
 		backdrop-filter: blur(4px);
 		display: grid;
 		place-items: center;
@@ -457,7 +457,7 @@
 	.kind-pill.active {
 		background: var(--ink);
 		border-color: var(--ink);
-		color: #fff;
+		color: var(--ink-inverse);
 	}
 	.field {
 		display: flex;
@@ -479,7 +479,7 @@
 		padding: 0.58rem 0.75rem;
 		border-radius: 10px;
 		border: 1px solid var(--border-strong);
-		background: #fff;
+		background: var(--input-bg);
 		color: var(--ink);
 		font-family: inherit;
 		font-size: 0.92rem;
@@ -525,9 +525,9 @@
 		cursor: pointer;
 	}
 	.etab.active {
-		background: #fff;
+		background: var(--surface);
 		color: var(--ink);
-		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+		box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 	}
 	.directive-chips {
 		display: flex;
@@ -558,7 +558,7 @@
 		padding: 0.85rem 1rem;
 		border-radius: 10px;
 		border: 1px solid var(--border);
-		background: #fff;
+		background: var(--input-bg);
 	}
 	.empty-preview {
 		color: var(--muted);

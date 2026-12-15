@@ -323,7 +323,7 @@
 		padding: 0.65rem 0.75rem;
 		border-radius: 10px;
 		border: 1px solid var(--border-strong);
-		background: var(--surface);
+		background: var(--input-bg);
 		color: var(--ink);
 		resize: vertical;
 		box-sizing: border-box;
@@ -331,7 +331,7 @@
 	.btn-submit {
 		align-self: flex-end;
 		background: var(--ink);
-		color: #fff;
+		color: var(--ink-inverse);
 		border: none;
 		border-radius: 9px;
 		padding: 0.5rem 0.95rem;

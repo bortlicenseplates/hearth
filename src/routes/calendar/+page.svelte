@@ -359,7 +359,7 @@
 	}
 	.day-cell.selected {
 		background: var(--ink);
-		color: #fff;
+		color: var(--ink-inverse);
 		opacity: 1;
 	}
 	.day-num {
@@ -375,19 +375,19 @@
 		border-radius: 999px;
 	}
 	.dot-terracotta {
-		background: #c45d3a;
+		background: var(--accent);
 	}
 	.dot-sage {
-		background: #3f7352;
+		background: var(--sage);
 	}
 	.dot-ochre {
-		background: #b87d28;
+		background: var(--ochre);
 	}
 	.dot-plum {
-		background: #7d4e6d;
+		background: var(--plum);
 	}
 	.dot-slate {
-		background: #4b6584;
+		background: var(--slate);
 	}
 	.upcoming-card h3 {
 		margin: 0 0 0.75rem;

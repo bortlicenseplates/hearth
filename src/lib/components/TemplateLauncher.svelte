@@ -97,20 +97,20 @@
 		margin-bottom: 0.3rem;
 	}
 	.tpl-kind-plan {
-		background: rgba(196, 93, 58, 0.13);
-		color: #a64424;
+		background: var(--tint-plan-bg);
+		color: var(--tint-plan-fg);
 	}
 	.tpl-kind-idea {
-		background: rgba(63, 115, 82, 0.13);
-		color: #2f5b3f;
+		background: var(--tint-idea-bg);
+		color: var(--tint-idea-fg);
 	}
 	.tpl-kind-event {
-		background: rgba(125, 78, 109, 0.13);
-		color: #6b3d5c;
+		background: var(--tint-event-bg);
+		color: var(--tint-event-fg);
 	}
 	.tpl-kind-note {
-		background: rgba(184, 125, 40, 0.14);
-		color: #8f5f1a;
+		background: var(--tint-note-bg);
+		color: var(--tint-note-fg);
 	}
 	.tpl-meta h4 {
 		margin: 0 0 0.25rem;

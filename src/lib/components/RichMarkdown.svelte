@@ -89,8 +89,8 @@
 		border: 1px solid var(--border);
 	}
 	.hearth-prose :global(pre) {
-		background: #221c17;
-		color: #f4ece2;
+		background: var(--code-block-bg);
+		color: var(--code-block-fg);
 		padding: 0.8rem 1rem;
 		border-radius: 10px;
 		overflow-x: auto;

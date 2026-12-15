@@ -297,19 +297,19 @@
 		gap: 0.7rem;
 	}
 	.accent-terracotta {
-		--card-accent: #c45d3a;
+		--card-accent: var(--accent);
 	}
 	.accent-sage {
-		--card-accent: #3f7352;
+		--card-accent: var(--sage);
 	}
 	.accent-ochre {
-		--card-accent: #b87d28;
+		--card-accent: var(--ochre);
 	}
 	.accent-plum {
-		--card-accent: #7d4e6d;
+		--card-accent: var(--plum);
 	}
 	.accent-slate {
-		--card-accent: #4b6584;
+		--card-accent: var(--slate);
 	}
 	.card-top {
 		display: flex;
@@ -333,20 +333,20 @@
 		border-radius: 999px;
 	}
 	.kind-idea {
-		background: rgba(63, 115, 82, 0.13);
-		color: #2f5b3f;
+		background: var(--tint-idea-bg);
+		color: var(--tint-idea-fg);
 	}
 	.kind-plan {
-		background: rgba(196, 93, 58, 0.13);
-		color: #a34323;
+		background: var(--tint-plan-bg);
+		color: var(--tint-plan-fg);
 	}
 	.kind-event {
-		background: rgba(125, 78, 109, 0.13);
-		color: #6b3d5c;
+		background: var(--tint-event-bg);
+		color: var(--tint-event-fg);
 	}
 	.kind-note {
-		background: rgba(184, 125, 40, 0.14);
-		color: #8a5b18;
+		background: var(--tint-note-bg);
+		color: var(--tint-note-fg);
 	}
 	.status-badge {
 		border: 1px solid var(--border-strong);
@@ -359,9 +359,9 @@
 		cursor: pointer;
 	}
 	.status-done {
-		background: rgba(63, 115, 82, 0.14);
-		border-color: rgba(63, 115, 82, 0.35);
-		color: #2c5b3e;
+		background: var(--tint-ok-bg);
+		border-color: var(--tint-ok-border);
+		color: var(--tint-ok-fg);
 	}
 	.pin-badge {
 		display: inline-flex;
@@ -379,12 +379,12 @@
 		font-weight: 600;
 		padding: 0.15rem 0.5rem;
 		border-radius: 999px;
-		background: rgba(184, 125, 40, 0.12);
-		color: #8d5c16;
+		background: var(--tint-warn-bg);
+		color: var(--tint-warn-fg);
 	}
 	.consensus-pill.agreed {
-		background: rgba(63, 115, 82, 0.13);
-		color: #2d5d40;
+		background: var(--tint-ok-bg);
+		color: var(--tint-ok-fg);
 	}
 	.card-title {
 		margin: 0;
@@ -489,7 +489,8 @@
 		padding: 0.4rem 0.65rem;
 		border-radius: 8px;
 		border: 1px solid var(--border-strong);
-		background: #fff;
+		background: var(--input-bg);
+		color: var(--ink);
 		font-size: 0.85rem;
 	}
 	.inline-task-form button {
@@ -497,7 +498,7 @@
 		border-radius: 8px;
 		border: none;
 		background: var(--ink);
-		color: #fff;
+		color: var(--ink-inverse);
 		font-size: 0.8rem;
 		font-weight: 600;
 		cursor: pointer;
@@ -546,7 +547,7 @@
 	}
 	.action-btn.voted {
 		color: var(--accent);
-		background: rgba(196, 93, 58, 0.1);
+		background: var(--tint-plan-bg);
 	}
 	.icon-btn {
 		background: none;
@@ -610,7 +611,8 @@
 		padding: 0.45rem 0.7rem;
 		border-radius: 9px;
 		border: 1px solid var(--border-strong);
-		background: #fff;
+		background: var(--input-bg);
+		color: var(--ink);
 		font-size: 0.86rem;
 	}
 	.comment-form button {

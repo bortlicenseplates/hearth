@@ -33,7 +33,7 @@
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
 		color: var(--accent);
-		background: rgba(196, 93, 58, 0.11);
+		background: var(--tint-plan-bg);
 		padding: 0.2rem 0.6rem;
 		border-radius: 999px;
 		margin-bottom: 0.85rem;
@@ -64,8 +64,8 @@
 		border: 1px solid var(--border);
 	}
 	.guide-content :global(pre) {
-		background: #221c17;
-		color: #f4ece2;
+		background: var(--code-block-bg);
+		color: var(--code-block-fg);
 		padding: 0.95rem 1.1rem;
 		border-radius: 12px;
 		overflow-x: auto;
