@@ -1,8 +1,10 @@
 <script lang="ts">
 	import QrCodeDisplay from '#lib/components/QrCodeDisplay.svelte';
 	import QrScanner from '#lib/components/QrScanner.svelte';
+	import { buildShareablePairingUrl, extractSignalCode } from '#lib/p2p/signal';
 	import type { PendingAnswer, PendingOffer } from '#lib/p2p/webrtc';
 	import { hearth } from '#lib/stores/hearth.svelte';
+	import { onMount } from 'svelte';
 	import {
 		QrCode,
 		ScanLine,
@@ -24,12 +26,30 @@
 	let pendingOffer = $state<PendingOffer | null>(null);
 
 	// Join flow state
-	let joinStep = $state<'scanning-offer' | 'showing-answer'>('scanning-offer');
+	let joinStep = $state<'scanning-offer' | 'generating-answer' | 'showing-answer'>('scanning-offer');
 	let pendingAnswer = $state<PendingAnswer | null>(null);
 
 	let busy = $state(false);
 	let errorMsg = $state('');
 	let successMsg = $state('');
+	let offerQrValue = $derived(
+		pendingOffer
+			? typeof window !== 'undefined'
+				? buildShareablePairingUrl(window.location.origin, pendingOffer.qrCodePayload, 'offer')
+				: pendingOffer.qrCodePayload
+			: ''
+	);
+
+	onMount(() => {
+		const fromUrl = extractSignalCode(window.location.href);
+		if (fromUrl) {
+			// Clear hash/query immediately so refreshing doesn't replay a stale offer
+			window.history.replaceState(null, '', window.location.pathname);
+			mode = 'join';
+			joinStep = 'generating-answer';
+			void handleJoinScannedOffer(fromUrl, true);
+		}
+	});
 
 	function switchMode(next: Mode) {
 		mode = next;
@@ -68,15 +88,19 @@
 		}
 	}
 
-	async function handleJoinScannedOffer(code: string) {
+	async function handleJoinScannedOffer(code: string, fromCameraLink = false) {
 		busy = true;
 		errorMsg = '';
 		successMsg = '';
 		try {
 			pendingAnswer = await hearth.acceptPairingOffer(code);
 			joinStep = 'showing-answer';
+			if (fromCameraLink) {
+				successMsg = `Opened from ${pendingAnswer.remoteName}’s pairing QR! Show this Answer QR back to finish connecting.`;
+			}
 		} catch (err) {
 			errorMsg = err instanceof Error ? err.message : 'Invalid Offer QR code.';
+			joinStep = 'scanning-offer';
 		} finally {
 			busy = false;
 		}
@@ -155,8 +179,9 @@
 				<div class="step-box">
 					<h3>Start a direct P2P pairing</h3>
 					<p>
-						Tap below to generate a compressed WebRTC Offer QR code. Your partner will scan it using
-						<strong>Scan Partner’s QR</strong>, then show you their reply QR.
+						Tap below to generate a single QR code that both <strong>opens Hearth</strong> and
+						carries your encrypted WebRTC offer. Your partner can scan it with their
+						<strong>phone’s regular camera</strong> (or inside Hearth), then show you their reply QR.
 					</p>
 					<button
 						type="button"
@@ -170,9 +195,9 @@
 			{:else if hostStep === 'showing-offer' && pendingOffer}
 				<div class="step-box">
 					<QrCodeDisplay
-						value={pendingOffer.qrCodePayload}
-						label="Step 1 · Partner scans this Offer QR"
-						hint="Once your partner scans this code, their screen will display an Answer QR."
+						value={offerQrValue}
+						label="Step 1 · Partner scans with Camera or Hearth"
+						hint="Scanning with their phone’s Camera app opens Hearth directly and generates their Answer QR automatically."
 					/>
 					<div class="step-actions">
 						<button
@@ -210,7 +235,15 @@
 				</div>
 			{/if}
 		{:else}
-			{#if joinStep === 'scanning-offer'}
+			{#if joinStep === 'generating-answer'}
+				<div class="step-box">
+					<h3>Preparing your Answer QR…</h3>
+					<p>
+						Reading your partner’s WebRTC offer from the pairing link and gathering local ICE
+						candidates. No server involved!
+					</p>
+				</div>
+			{:else if joinStep === 'scanning-offer'}
 				<div class="step-box">
 					<h3>Step 1 · Scan Partner’s Offer QR</h3>
 					<p>
@@ -219,7 +252,7 @@
 					</p>
 					<QrScanner
 						onScan={handleJoinScannedOffer}
-						placeholder="Paste partner's Offer code (HRTH1:…)"
+						placeholder="Paste partner's pairing link or code (https://… or HRTH1:…)"
 					/>
 				</div>
 			{:else if joinStep === 'showing-answer' && pendingAnswer}

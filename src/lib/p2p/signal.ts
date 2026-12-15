@@ -69,20 +69,74 @@ export async function encodeSignal(payload: SignalPayload): Promise<string> {
 	return PREFIX_PLAIN + bytesToBase64Url(jsonBytes);
 }
 
-export async function decodeSignal(raw: string): Promise<SignalPayload> {
-	const trimmed = raw.trim();
-	let bytes: Uint8Array;
+/**
+ * Wrap a pairing signal inside an app URL so scanning with a phone's native camera
+ * both opens Hearth and automatically initiates the WebRTC handshake.
+ * Uses the URL hash so the SDP never touches any HTTP server.
+ */
+export function buildShareablePairingUrl(
+	origin: string,
+	code: string,
+	kind: 'offer' | 'answer' = 'offer'
+): string {
+	const cleanOrigin = origin.replace(/\/+$/, '');
+	return `${cleanOrigin}/pair#${kind}=${encodeURIComponent(code)}`;
+}
 
-	if (trimmed.startsWith(PREFIX_COMPRESSED)) {
+/**
+ * Extract a raw HRTH1:/HRTH0: signal from either a bare code or a full shareable URL.
+ */
+export function extractSignalCode(raw: string): string | null {
+	const trimmed = raw.trim();
+	if (trimmed.startsWith(PREFIX_COMPRESSED) || trimmed.startsWith(PREFIX_PLAIN)) {
+		return trimmed;
+	}
+
+	// Handle full URLs like https://host/pair#offer=HRTH1:... or ?offer=HRTH1:...
+	try {
+		const url = new URL(trimmed);
+		const hashRaw = url.hash.startsWith('#') ? url.hash.slice(1) : url.hash;
+		const hashParams = new URLSearchParams(hashRaw);
+		const fromHash = hashParams.get('offer') ?? hashParams.get('answer') ?? hashParams.get('code');
+		if (fromHash && (fromHash.startsWith(PREFIX_COMPRESSED) || fromHash.startsWith(PREFIX_PLAIN))) {
+			return fromHash;
+		}
+		const fromQuery =
+			url.searchParams.get('offer') ??
+			url.searchParams.get('answer') ??
+			url.searchParams.get('code');
+		if (
+			fromQuery &&
+			(fromQuery.startsWith(PREFIX_COMPRESSED) || fromQuery.startsWith(PREFIX_PLAIN))
+		) {
+			return fromQuery;
+		}
+	} catch {
+		// Not a URL — fall through
+	}
+
+	return null;
+}
+
+export function isHearthSignal(raw: string): boolean {
+	return extractSignalCode(raw) !== null;
+}
+
+export async function decodeSignal(raw: string): Promise<SignalPayload> {
+	const code = extractSignalCode(raw);
+	if (!code) {
+		throw new Error('Not a valid Hearth QR connection code or pairing link.');
+	}
+
+	let bytes: Uint8Array;
+	if (code.startsWith(PREFIX_COMPRESSED)) {
 		if (typeof DecompressionStream === 'undefined') {
 			throw new Error('This browser does not support DecompressionStream for compressed QR codes.');
 		}
-		const compressed = base64UrlToBytes(trimmed.slice(PREFIX_COMPRESSED.length));
+		const compressed = base64UrlToBytes(code.slice(PREFIX_COMPRESSED.length));
 		bytes = await inflateRaw(compressed);
-	} else if (trimmed.startsWith(PREFIX_PLAIN)) {
-		bytes = base64UrlToBytes(trimmed.slice(PREFIX_PLAIN.length));
 	} else {
-		throw new Error('Not a valid Hearth QR connection code.');
+		bytes = base64UrlToBytes(code.slice(PREFIX_PLAIN.length));
 	}
 
 	const parsed = JSON.parse(new TextDecoder().decode(bytes)) as Partial<SignalPayload>;

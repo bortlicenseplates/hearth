@@ -1,6 +1,6 @@
 <script lang="ts">
 	import QRCode from 'qrcode';
-	import { Copy, Check } from '@lucide/svelte';
+	import { Copy, Check, Share2 } from '@lucide/svelte';
 
 	let {
 		value,
@@ -15,6 +15,10 @@
 	let svgMarkup = $state('');
 	let errorMsg = $state('');
 	let copied = $state(false);
+	let isUrl = $derived(/^https?:\/\//i.test(value));
+	let canNativeShare = $derived(
+		typeof navigator !== 'undefined' && typeof navigator.share === 'function' && isUrl
+	);
 
 	$effect(() => {
 		const payload = value;
@@ -58,6 +62,18 @@
 			// fallback ignored
 		}
 	}
+
+	async function shareLink() {
+		try {
+			await navigator.share({
+				title: 'Join Hearth Family Planner',
+				text: 'Open Hearth and connect directly peer-to-peer:',
+				url: value
+			});
+		} catch {
+			// user dismissed share sheet
+		}
+	}
 </script>
 
 <div class="qr-card">
@@ -81,11 +97,16 @@
 	{/if}
 
 	<div class="qr-actions">
+		{#if canNativeShare}
+			<button type="button" class="copy-btn share-btn" onclick={shareLink}>
+				<Share2 size={15} /> Share App + Pairing Link
+			</button>
+		{/if}
 		<button type="button" class="copy-btn" onclick={copyCode}>
 			{#if copied}
-				<Check size={15} /> Copied Pairing Code
+				<Check size={15} /> {isUrl ? 'Copied Pairing Link' : 'Copied Pairing Code'}
 			{:else}
-				<Copy size={15} /> Copy Code (Fallback)
+				<Copy size={15} /> {isUrl ? 'Copy Pairing Link' : 'Copy Code (Fallback)'}
 			{/if}
 		</button>
 	</div>
@@ -163,6 +184,13 @@
 	.qr-actions {
 		display: flex;
 		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+	.share-btn {
+		background: var(--accent) !important;
+		border-color: var(--accent) !important;
+		color: #fff !important;
 	}
 	.copy-btn {
 		display: inline-flex;

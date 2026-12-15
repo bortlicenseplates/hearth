@@ -1,5 +1,6 @@
 <script lang="ts">
 	import jsQR from 'jsqr';
+	import { isHearthSignal } from '#lib/p2p/signal';
 	import { Camera, CameraOff, ClipboardPaste } from '@lucide/svelte';
 	import { onDestroy, onMount } from 'svelte';
 
@@ -106,7 +107,7 @@
 					const result = jsQR(imageData.data, sw, sh, {
 						inversionAttempts: 'dontInvert'
 					});
-					if (result?.data && (result.data.startsWith('HRTH1:') || result.data.startsWith('HRTH0:'))) {
+					if (result?.data && isHearthSignal(result.data)) {
 						stopCamera();
 						void onScan(result.data);
 						return;

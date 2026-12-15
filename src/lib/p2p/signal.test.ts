@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { compactSdp, decodeSignal, encodeSignal } from './signal';
+import {
+	buildShareablePairingUrl,
+	compactSdp,
+	decodeSignal,
+	encodeSignal,
+	extractSignalCode,
+	isHearthSignal
+} from './signal';
 
 const SAMPLE_SDP = [
 	'v=0',
@@ -48,7 +55,28 @@ describe('QR WebRTC Signal Codec', () => {
 		expect(decoded.sdp).toContain('a=ice-ufrag:AbCd');
 	});
 
+	it('wraps offers in a shareable app URL and decodes directly from the URL hash', async () => {
+		const encoded = await encodeSignal({
+			v: 1,
+			type: 'offer',
+			sdp: SAMPLE_SDP,
+			peerName: 'James',
+			nodeId: 'abcdef0123456789'
+		});
+
+		const url = buildShareablePairingUrl('https://mini.long-hen.ts.net:4185/', encoded, 'offer');
+		expect(url.startsWith('https://mini.long-hen.ts.net:4185/pair#offer=')).toBe(true);
+		expect(isHearthSignal(url)).toBe(true);
+		expect(extractSignalCode(url)).toBe(encoded);
+
+		const decoded = await decodeSignal(url);
+		expect(decoded.type).toBe('offer');
+		expect(decoded.peerName).toBe('James');
+		expect(decoded.sdp).toContain('a=ice-ufrag:AbCd');
+	});
+
 	it('rejects non-Hearth QR strings', async () => {
+		expect(isHearthSignal('https://example.com')).toBe(false);
 		await expect(decodeSignal('https://example.com')).rejects.toThrow(
 			/Not a valid Hearth QR/i
 		);
