@@ -1,5 +1,6 @@
 <script lang="ts">
 	import '../app.css';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { hearth } from '#lib/stores/hearth.svelte';
 	import { pwa } from '#lib/stores/pwa.svelte';
@@ -42,13 +43,13 @@
 		editingProfile = false;
 	}
 
-	let pathname = $derived(page.url.pathname);
+	let routeId = $derived(page.route.id ?? '/');
 </script>
 
 <div class="shell">
 	<header class="topbar">
 		<div class="topbar-inner">
-			<a href="/" class="brand">
+			<a href={resolve('/')} class="brand">
 				<span class="brand-mark"><Flame size={18} /></span>
 				<div class="brand-text">
 					<strong>Hearth</strong>
@@ -57,19 +58,23 @@
 			</a>
 
 			<nav class="nav" aria-label="Primary">
-				<a href="/" class="nav-link" class:active={pathname === '/'}>
+				<a href={resolve('/')} class="nav-link" class:active={routeId === '/'}>
 					<Home size={16} /> <span>Feed</span>
 				</a>
-				<a href="/calendar" class="nav-link" class:active={pathname.startsWith('/calendar')}>
+				<a
+					href={resolve('/calendar')}
+					class="nav-link"
+					class:active={routeId === '/calendar'}
+				>
 					<Calendar size={16} /> <span>Calendar</span>
 				</a>
-				<a href="/pair" class="nav-link" class:active={pathname.startsWith('/pair')}>
+				<a href={resolve('/pair')} class="nav-link" class:active={routeId === '/pair'}>
 					<QrCode size={16} /> <span>Pair</span>
 					{#if hearth.connectedCount > 0}
 						<span class="live-dot" title="{hearth.connectedCount} connected over WebRTC"></span>
 					{/if}
 				</a>
-				<a href="/guide" class="nav-link" class:active={pathname.startsWith('/guide')}>
+				<a href={resolve('/guide')} class="nav-link" class:active={routeId === '/guide'}>
 					<BookOpen size={16} /> <span>Guide</span>
 				</a>
 			</nav>
@@ -88,7 +93,7 @@
 				{/if}
 
 				<a
-					href="/pair"
+					href={resolve('/pair')}
 					class="status-pill"
 					class:consensus={hearth.consensus.inConsensus}
 					class:connected={hearth.connectedCount > 0}

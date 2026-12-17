@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import QrCodeDisplay from '#lib/components/QrCodeDisplay.svelte';
 	import QrScanner from '#lib/components/QrScanner.svelte';
 	import { buildShareablePairingUrl, extractSignalCode } from '#lib/p2p/signal';
@@ -38,7 +39,11 @@
 	let offerQrValue = $derived(
 		pendingOffer
 			? typeof window !== 'undefined'
-				? buildShareablePairingUrl(window.location.origin, pendingOffer.qrCodePayload, 'offer')
+				? buildShareablePairingUrl(
+						new URL(resolve('/pair'), window.location.href).href,
+						pendingOffer.qrCodePayload,
+						'offer'
+					)
 				: pendingOffer.qrCodePayload
 			: ''
 	);

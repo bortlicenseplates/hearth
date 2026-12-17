@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import EntryComposer from '#lib/components/EntryComposer.svelte';
 	import FeedCard from '#lib/components/FeedCard.svelte';
 	import type { EntryKind, FeedEntry } from '#lib/consensus/types';
@@ -104,10 +105,10 @@
 				<button type="button" class="btn-secondary" onclick={() => hearth.loadStarterExamples()}>
 					<Sparkles size={15} /> Load Sample Family Week
 				</button>
-				<a href="/pair" class="btn-ghost">
+				<a href={resolve('/pair')} class="btn-ghost">
 					<QrCode size={15} /> Pair Devices via QR
 				</a>
-				<a href="/guide" class="btn-ghost">
+				<a href={resolve('/guide')} class="btn-ghost">
 					<BookOpen size={15} /> Browse mdsvex Templates
 				</a>
 			</div>

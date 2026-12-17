@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import type { EntryColor, EntryKind, EntryStatus } from '#lib/consensus/types';
 	import { hearth } from '#lib/stores/hearth.svelte';
 	import { Plus, Check } from '@lucide/svelte';
@@ -47,7 +48,7 @@
 		});
 		added = true;
 		setTimeout(() => {
-			void goto('/');
+			void goto(resolve('/'));
 		}, 550);
 	}
 </script>

@@ -12,6 +12,9 @@ export default defineConfig({
 		}),
 		sveltekit({
 			extensions: ['.svelte', '.svx', '.md'],
+			paths: {
+				base: (process.env.BASE_PATH || '') as '' | `/${string}`
+			},
 			adapter: adapter({
 				pages: 'build',
 				assets: 'build',

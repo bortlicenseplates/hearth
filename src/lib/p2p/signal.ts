@@ -75,12 +75,13 @@ export async function encodeSignal(payload: SignalPayload): Promise<string> {
  * Uses the URL hash so the SDP never touches any HTTP server.
  */
 export function buildShareablePairingUrl(
-	origin: string,
+	baseOrPairUrl: string,
 	code: string,
 	kind: 'offer' | 'answer' = 'offer'
 ): string {
-	const cleanOrigin = origin.replace(/\/+$/, '');
-	return `${cleanOrigin}/pair#${kind}=${encodeURIComponent(code)}`;
+	const trimmed = baseOrPairUrl.replace(/#.*$/, '').replace(/\/+$/, '');
+	const target = trimmed.endsWith('/pair') ? trimmed : `${trimmed}/pair`;
+	return `${target}#${kind}=${encodeURIComponent(code)}`;
 }
 
 /**

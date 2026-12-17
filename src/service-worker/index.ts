@@ -3,16 +3,21 @@ import { assets, immutable, prerendered } from '$app/manifest';
 import { self } from '$app/service-worker';
 
 const CACHE_NAME = `hearth-offline-${version}`;
+const BASE_PATH = self.location.pathname.replace(/\/service-worker\.js$/, '').replace(/\/$/, '');
+const SHELL_URL = `${BASE_PATH}/`;
 
-const toRootPath = (p: string) => (p.startsWith('/') ? p : `/${p}`);
+const toScopedPath = (p: string) => {
+	const clean = p.replace(/^\/+/, '');
+	return `${BASE_PATH}/${clean}`;
+};
 
 // Every compiled JS/CSS bundle + static PWA asset + SPA root shell in one shot
 const PRECACHE_URLS = Array.from(
 	new Set([
-		'/',
-		...immutable.map((item) => toRootPath(item.path)),
-		...assets.map((item) => toRootPath(item.path)),
-		...prerendered.map((item) => toRootPath(item.path))
+		SHELL_URL,
+		...immutable.map((item) => toScopedPath(item.path)),
+		...assets.map((item) => toScopedPath(item.path)),
+		...prerendered.map((item) => toScopedPath(item.path))
 	])
 );
 
@@ -102,20 +107,20 @@ self.addEventListener('fetch', (event) => {
 	}
 
 	// 2. SPA Navigation requests (/calendar, /pair, /guide, /pair#offer=...) ->
-	// Serve the cached SPA shell immediately so the app launches instantaneously even if
-	// the serving host / Tailscale machine is completely offline.
+	// Serve the cached SPA shell immediately so the app launches instantaneously even offline.
 	if (request.mode === 'navigate') {
 		event.respondWith(
 			(async () => {
 				const cache = await caches.open(CACHE_NAME);
-				const cachedShell = (await cache.match('/')) ?? (await cache.match('/index.html'));
+				const cachedShell =
+					(await cache.match(SHELL_URL)) ?? (await cache.match(`${BASE_PATH}/index.html`));
 				if (cachedShell) {
 					return cachedShell;
 				}
 				try {
 					const networkRes = await fetch(request);
 					if (networkRes.ok) {
-						void cache.put('/', networkRes.clone());
+						void cache.put(SHELL_URL, networkRes.clone());
 					}
 					return networkRes;
 				} catch {
